@@ -63,12 +63,13 @@ if pr.is_window_fullscreen() == False:
 
 #buttons declaration 
 dark_mode = pr.Rectangle(screen_width / 100, screen_height / 120, screen_width / 120, screen_height / 80)
-recon_button = pr.Rectangle(screen_width / 90, screen_height / 10, screen_width / 6, screen_height / 40)
+recon_button = pr.Rectangle(screen_width / 90, screen_height / 10, screen_width / 3, screen_height / 40)
 false_button = pr.Rectangle(recon_button.x, recon_button.y + 50, recon_button.width, recon_button.height)
 client_button = pr.Rectangle(false_button.x, false_button.y + 50, false_button.width, false_button.height)
 exit_button = pr.Rectangle(client_button.x, client_button.y + 50, false_button.width, false_button.height)
+write_results_button = pr.Rectangle(recon_button.x, screen_height - screen_height / 10, recon_button.width, recon_button.height)
 
-#title calculations
+#title calculations - UI calc
 title_text = "WTAMU ICS PROGRAM"
 title_x = int(dark_mode.x + dark_mode.width + 20)
 title_width = pr.measure_text(title_text, 40)
@@ -81,8 +82,11 @@ divider_str = "*" * star_count
 
 header_rect = pr.Rectangle(0,0,screen_width, screen_height/12)
 dark_mode_bool = False
-
-
+linex = int(recon_button.x + recon_button.width + 10)
+linexend = int(linex) 
+liney = int(recon_button.y) 
+lineyend = int(write_results_button.y + exit_button.height)
+WTtexture = pr.load_texture("Images/WTlogo.png")
 
 
 
@@ -120,7 +124,9 @@ while not pr.window_should_close() and not should_close:
     pr.begin_drawing()
     pr.clear_background(background)
     pr.draw_rectangle_rec(header_rect, header_color)
+    pr.draw_rectangle(0, int(screen_height - screen_height/18), int(screen_width), int(screen_height/18), header_color)
     pr.draw_rectangle_rec(dark_mode , dark_mode_button_color)
+    pr.draw_texture(WTtexture, int(screen_width /2), int(screen_height / 2) , pr.fade(pr.RAYWHITE, .1))
     pr.draw_text(title_text, title_x, int(dark_mode.y), 40, pr.MAROON)
     pr.draw_text(divider_str, divider_x, int(dark_mode.y), 40, pr.MAROON)
     if draw_button(recon_button, "Recon", pr.MAROON, pr.RED, pr.WHITE, 20):
@@ -130,7 +136,13 @@ while not pr.window_should_close() and not should_close:
     if draw_button(client_button, "Clients", pr.MAROON, pr.RED, pr.WHITE, 20):
         subprocess.Popen([sys.executable, "recon_viz.py"])
     if draw_button(exit_button, "Close", pr.MAROON, pr.RED, pr.WHITE, 20):
-            should_close = True;
+            should_close = True
+    if draw_button(write_results_button, "Write Results to File", pr.MAROON, pr.RED, pr.WHITE, 20):
+            should_close = True
+    for j in range(5, 15):
+        pr.draw_line(linex + j, liney, linexend + j, lineyend, pr.fade(pr.RED, .2))
+    for i in range(1, 10):
+        pr.draw_line(linex + i, liney, linexend + i, lineyend, pr.MAROON)
     
     
     
